@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router'
 import { useAuth } from '../context/AuthContext'
 
 // account demo 
-const DEMO = { username: 'emilys', password: 'emilyspass' }
+const DEMO = { username: 'michaelw', password: 'michaelwpass' }
 
 const Login = () => {
   const [form, setForm] = useState(DEMO)
@@ -29,16 +29,11 @@ const Login = () => {
     }
   }
 
-  if (user) return <Alert variant="success">Sei già dentro come {user.username}.</Alert>
-
   return (
     <Card className="panel mx-auto" style={{ maxWidth: 420 }}>
 
       <Card.Body>
         <h2 className="mb-1">Accedi</h2>
-        <p className="small text-muted-theme">
-          Account di prova già inserito: puoi accedere subito o usare un altro utente di DummyJSON.
-        </p>
 
         <Form onSubmit={handleSubmit}>
 

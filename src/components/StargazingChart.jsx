@@ -3,34 +3,42 @@ import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YA
 import { localTime } from '../config'
 import { scoreLabel, stargazingScore } from '../utils/stargazing'
 
+
 const StargazingChart = ({ forecast }) => {
   const tz = forecast.city.timezone
+  const points = forecast.list
+    .filter((s) => s.sys.pod === 'n')
+    .map((s) => ({
+      t: `${localTime(s.dt, tz, { weekday: 'short' })} - ore: ${localTime(s.dt, tz)}`,
+      score: stargazingScore(s),
+    }))
 
-  const points = forecast.list.map((s) => ({
-    t: localTime(s.dt, tz, { weekday: 'short', hour: '2-digit' }),
-    score: stargazingScore(s),
-  }))
-
-  const now = points[0].score
-
+  // Caso limite: nessuna fascia notturna nei prossimi 5 giorni (es. sole di mezzanotte)
+  if (points.length === 0) {
+    return (
+      <>
+        <h3 className="mb-1">Stargazing Score</h3>
+        <div className="text-muted-theme">Nei prossimi giorni non ci sono ore di buio: niente stelle da guardare.</div>
+      </>
+    )
+  }
+  const next = points[0]
   const best = points.reduce((a, b) => (b.score > a.score ? b : a))
 
   return (
     <>
       <div className="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
-
         <div>
           <h3 className="mb-1">Osservabilità dei corpi celesti</h3>
-          <div className="small text-muted-theme">Nuvolosità, visibilità, umidità e vento nei prossimi 5 giorni</div>
+          <div className="small text-muted-theme">Solo ore notturne · nuvolosità, visibilità, umidità e vento</div>
         </div>
-
         <div className="text-end">
-          <span className="score-now">{now}</span><small className="text-muted-theme"> /100</small>{' '}
-          <Badge bg="none" className="badge-score"> {scoreLabel(now)} </Badge>
-          <div className="small text-muted-theme">Il momento migliore: {best.t} ({best.score})</div>
+          <span className="score-now">{next.score}</span><small className="text-muted-theme"> /100</small>{' '}
+          <Badge bg="none" className="badge-score">{scoreLabel(next.score)}</Badge>
+          <div className="small text-muted-theme">Prossima fascia buia: {next.t}</div>
+          <div className="small text-muted-theme">Momento migliore: {best.t} ({best.score})</div>
         </div>
       </div>
-
       <div style={{ height: 260 }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={points} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
@@ -41,7 +49,7 @@ const StargazingChart = ({ forecast }) => {
               </linearGradient>
             </defs>
             <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="4 4" />
-            <XAxis dataKey="t" interval={7} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 12 }} />
+            <XAxis dataKey="t" interval="preserveStartEnd" minTickGap={40} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 12 }} />
             <YAxis domain={[0, 100]} tickLine={false} axisLine={false} tick={{ fill: 'var(--muted)', fontSize: 12 }} />
             <Tooltip
               formatter={(v) => [`${v} · ${scoreLabel(v)}`, 'Score']}
