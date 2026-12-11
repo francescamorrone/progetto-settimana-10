@@ -1,0 +1,239 @@
+:root,
+[data-bs-theme='dark'] {
+  --bg: #12141a;
+  --surface: #1c1f27;
+  --surface-2: #272b34;
+  --text: #eef1f5;
+  --muted: #8b93a1;
+  --line: #2f343e;
+  --accent: #bbb9ec;
+  --accent-ink: #0f112a;
+  --star: #ffd98a;
+}
+
+[data-bs-theme='light'] {
+  --bg: #eceff4;
+  --surface: #ffffff;
+  --surface-2: #e4e8ef;
+  --text: #1b2028;
+  --muted: #5f6877;
+  --line: #d6dbe4;
+  --accent: #3f3fe4;
+  --accent-ink: #ffffff;
+  --star: #b87400;
+}
+
+
+:root {
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-body-font-family: 'Outfit', system-ui, sans-serif;
+  --bs-border-color: var(--line);
+  --bs-link-color-rgb: var(--text);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.text-star {
+  color: var(--star) !important;
+}
+
+.text-muted-theme {
+  color: var(--muted);
+}
+
+
+.navbar-stargazing {
+  background: var(--surface);
+}
+
+.navbar-stargazing .nav-link {
+  color: var(--muted);
+}
+
+.navbar-stargazing .nav-link.active,
+.navbar-stargazing .nav-link:hover {
+  color: var(--accent);
+}
+
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+
+.btn-accent,
+.btn:not([class*='btn-outline']):not(.btn-sm):not(.btn-close) {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-color: var(--accent-ink);
+  --bs-btn-hover-bg: var(--accent);
+  --bs-btn-hover-border-color: var(--accent);
+  --bs-btn-hover-color: var(--accent-ink);
+  --bs-btn-active-bg: var(--accent);
+  --bs-btn-active-color: var(--accent-ink);
+  border-radius: 999px;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--muted);
+  --bs-btn-border-color: var(--line);
+  border-radius: 999px;
+}
+
+.form-control {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+
+.form-control:focus {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+}
+
+
+.card {
+  --bs-card-bg: var(--surface);
+  --bs-card-border-color: transparent;
+  --bs-card-border-radius: 1.5rem;
+  --bs-card-color: var(--text);
+}
+
+.panel {
+  background: var(--surface);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.stat-value small {
+  font-size: .9rem;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+/* Minicard: compatta, con il meteo in evidenza */
+.minicard {
+  transition: background .2s;
+}
+
+.minicard:hover {
+  background: var(--surface-2);
+}
+
+.minicard-temp {
+  font-size: 2.6rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.weather-icon {
+  color: var(--star);
+  flex-shrink: 0;
+}
+
+.add-card {
+  background: transparent;
+  border: 1.5px dashed var(--line);
+}
+
+.fav-btn {
+  position: absolute;
+  top: .6rem;
+  right: .8rem;
+  z-index: 2;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.fav-btn:hover {
+  color: var(--star);
+}
+
+.score-now {
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.badge-score {
+  background: var(--surface-2);
+  color: var(--star);
+  font-weight: 500;
+}
+
+.sidebar-temp {
+  font-size: 3rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.sun-block {
+  display: grid;
+  gap: .5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.sun-block strong {
+  float: right;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+.avatar {
+  background: var(--surface-2);
+  object-fit: cover;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-row:last-of-type {
+  border-bottom: 0;
+}
+
+.edit-btn {
+  background: none;
+  border: 0;
+  color: var(--muted);
+}
+
+.edit-btn:hover {
+  color: var(--accent);
+}
