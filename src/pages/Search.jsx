@@ -53,8 +53,7 @@ const Search = () => {
 
             {(isEmpty || notFound) && (
                 <div className="d-flex flex-column align-items-center text-center mt-5 pt-5">
-                    <Mascotte size={180} className="mascotte-float mb-4" title="" />
-                    {/* TODO: quando la città non viene trovata, la mascotte cambierà espressione */}
+                    <Mascotte size={180} triste={notFound} className="mascotte-float mb-4" title="" />
                     {notFound ? (
                         <h3 className="empty-title mb-2" role="alert">Città non trovata!</h3>
                     ) : (
