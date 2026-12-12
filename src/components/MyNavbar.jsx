@@ -1,8 +1,6 @@
-import { Button, Container, Form, Nav, Navbar } from 'react-bootstrap'
+import { Button, Container, Nav, Navbar } from 'react-bootstrap'
 import { Link, NavLink } from 'react-router'
-import { FaMoon, FaSun } from 'react-icons/fa'
 import { useAuth } from '../context/AuthContext'
-import { useTheme } from '../hooks/useTheme'
 import Mascotte from './Mascotte'
 
 const LINKS = [
@@ -12,7 +10,6 @@ const LINKS = [
 ]
 
 const MyNavbar = () => {
-  const { theme, toggleTheme } = useTheme()
   const { user, logout } = useAuth()
 
   return (
@@ -34,14 +31,6 @@ const MyNavbar = () => {
 
 
           <div className="d-flex align-items-center gap-3">
-
-            <Form.Check
-              type="switch"
-              id="theme-switch"
-              checked={theme === 'dark'}
-              onChange={toggleTheme}
-              label={theme === 'dark' ? <FaMoon aria-label="Tema scuro" /> : <FaSun aria-label="Tema chiaro" />}
-            />
 
             {user ? (
               <>

@@ -21,23 +21,6 @@
   --grain-opacity: 0.07;
 }
 
-/* tema chiaro */
-[data-bs-theme='light'] {
-  --bg: #f3f2ec;
-  --surface: #faf9f5;
-  --surface-2: #e8e6de;
-  --text: #121212;
-  --muted: #5f5e59;
-  --line: rgba(18, 18, 18, 0.16);
-  --line-strong: rgba(18, 18, 18, 0.45);
-  --grid-line: rgba(18, 18, 18, 0.05);
-  --accent: #3a65f1;
-  --accent-ink: #f3f2ec;
-  --star: var(--accent);
-  --grain-opacity: 0.09;
-}
-
-
 :root {
   --card-bg: color-mix(in srgb, var(--surface) 60%, transparent);
 
@@ -308,11 +291,6 @@ h3 {
     0 10px 30px var(--glass-shadow);
 }
 
-[data-bs-theme='light'] .minicard {
-  --glass-shadow: rgba(18, 18, 18, 0.1);
-  --bs-card-bg: rgba(255, 255, 255, 0.4);
-  --bs-card-border-color: rgba(255, 255, 255, 0.7);
-}
 
 .minicard:hover {
   --bs-card-border-color: var(--accent);
@@ -461,13 +439,13 @@ h3 {
 
 @media (prefers-reduced-motion: no-preference) {
   .mascotte-float {
-    animation: mascotte-float 5s ease-in-out infinite;
+    animation: mascotte-float 3s ease-in-out infinite;
   }
 }
 
 @keyframes mascotte-float {
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-18px);
   }
 }
 
