@@ -1,0 +1,539 @@
+:root {
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-body: var(--font-mono); /* cambia qui se il mono stanca sui testi lunghi */
+  --grid-step: 48px;
+}
+
+/* tema scuro*/
+:root,
+[data-bs-theme='dark'] {
+  --bg: #0c0c0d;
+  --surface: #151517;
+  --surface-2: #1f1f22;
+  --text: #edece6;
+  --muted: #8e8d88;
+  --line: rgba(237, 236, 230, 0.16);
+  --line-strong: rgba(237, 236, 230, 0.4);
+  --grid-line: rgba(237, 236, 230, 0.045);
+  --accent: #12229f; /* blu luna */
+  --accent-ink: #0c0c0d; /* testo sopra l'accento */
+  --star: var(--accent); /* stella dei preferiti, badge, alba e tramonto */
+  --grain-opacity: 0.07;
+}
+
+/* tema chiaro */
+[data-bs-theme='light'] {
+  --bg: #f3f2ec;
+  --surface: #faf9f5;
+  --surface-2: #e8e6de;
+  --text: #121212;
+  --muted: #5f5e59;
+  --line: rgba(18, 18, 18, 0.16);
+  --line-strong: rgba(18, 18, 18, 0.45);
+  --grid-line: rgba(18, 18, 18, 0.05);
+  --accent: #12229f; /* blu luna, più profondo per il contrasto sulla carta */
+  --accent-ink: #f3f2ec;
+  --star: var(--accent);
+  --grain-opacity: 0.09;
+}
+
+
+:root {
+  --card-bg: color-mix(in srgb, var(--surface) 60%, transparent);
+
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text);
+  --bs-body-font-family: var(--font-body);
+  --bs-body-font-size: 0.9rem;
+  --bs-border-color: var(--line);
+  --bs-link-color-rgb: var(--text);
+
+  --bs-border-radius: 0;
+  --bs-border-radius-sm: 0;
+  --bs-border-radius-lg: 0;
+  --bs-border-radius-xl: 0;
+  --bs-border-radius-xxl: 0;
+  --bs-border-radius-pill: 0;
+}
+
+
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Rumore generato dal browser (filtro SVG): nessuna immagine da caricare */
+/* body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+} */
+
+/* Sfondo foto */
+[data-bs-theme='dark'] body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(12, 12, 13, 0.45), rgba(12, 12, 13, 0.8)),
+    url('../assets/starry-night.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+[data-bs-theme='dark'] .card {
+  backdrop-filter: blur(2px);
+}
+
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.5vw, 2.6rem);
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+
+.slash::after {
+  content: '/';
+  color: var(--accent);
+  margin-left: 0.1em;
+}
+
+.text-accent {
+  color: var(--accent) !important;
+}
+
+.text-star {
+  color: var(--star) !important;
+}
+
+.text-muted-theme {
+  color: var(--muted);
+}
+
+
+.chip {
+  display: inline-block;
+  max-width: 70%;
+  padding: 0.1rem 0.45rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--text);
+  color: var(--bg);
+}
+
+
+.frame {
+  position: relative;
+}
+
+.frame::before,
+.frame::after {
+  content: '+';
+  position: absolute;
+  line-height: 1;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.frame::before {
+  top: -0.6em;
+  left: -0.35em;
+}
+
+.frame::after {
+  bottom: -0.6em;
+  right: -0.35em;
+}
+
+
+.navbar-stargazing {
+  background: color-mix(in srgb, var(--bg) 80%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar-stargazing .navbar-brand {
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--text);
+}
+
+.navbar-stargazing .nav-link {
+  color: var(--muted);
+}
+
+.navbar-stargazing .nav-link.active,
+.navbar-stargazing .nav-link:hover {
+  color: var(--text);
+}
+
+.navbar-stargazing .nav-link.active {
+  box-shadow: inset 0 -1px 0 var(--accent);
+}
+
+
+.footer-stargazing {
+  border-top: 1px solid var(--line);
+}
+
+.form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-accent,
+.btn:not([class*='btn-outline']):not(.btn-sm):not(.btn-close) {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-color: var(--accent-ink);
+  --bs-btn-hover-bg: var(--text);
+  --bs-btn-hover-border-color: var(--text);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-active-bg: var(--text);
+  --bs-btn-active-border-color: var(--text);
+  --bs-btn-active-color: var(--bg);
+  border-radius: 0;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--text);
+  --bs-btn-border-color: var(--line-strong);
+  --bs-btn-hover-bg: var(--text);
+  --bs-btn-hover-border-color: var(--text);
+  --bs-btn-hover-color: var(--bg);
+  --bs-btn-active-bg: var(--text);
+  --bs-btn-active-border-color: var(--text);
+  --bs-btn-active-color: var(--bg);
+  border-radius: 0;
+}
+
+.form-control {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--text);
+  border-radius: 0;
+}
+
+.form-control:focus {
+  background: transparent;
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+}
+
+.alert {
+  background: var(--card-bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+}
+
+.alert-danger {
+  border-left-color: #e0706c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+
+.card {
+  --bs-card-bg: var(--card-bg);
+  --bs-card-border-color: var(--line);
+  --bs-card-border-radius: 0;
+  --bs-card-inner-border-radius: 0;
+  --bs-card-color: var(--text);
+}
+
+.panel {
+  background: var(--card-bg);
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.stat-value small {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 2px;
+}
+
+
+.minicard {
+  --glass: 255, 255, 255; /* colore dei riflessi */
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --bs-card-border-radius: 1.25rem;
+  --bs-card-inner-border-radius: 1.25rem;
+  --bs-card-bg: rgba(var(--glass), 0.05);
+  --bs-card-border-color: rgba(var(--glass), 0.12);
+  background-image: linear-gradient(
+    135deg,
+    rgba(var(--glass), 0.2),
+    rgba(var(--glass), 0.03) 45%,
+    rgba(var(--glass), 0.1)
+  );
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  box-shadow:
+    inset 1px 1px 0 rgba(var(--glass), 0.4),
+    inset -1px -1px 0 rgba(var(--glass), 0.1),
+    0 10px 30px var(--glass-shadow);
+}
+
+[data-bs-theme='light'] .minicard {
+  --glass-shadow: rgba(18, 18, 18, 0.1);
+  --bs-card-bg: rgba(255, 255, 255, 0.4);
+  --bs-card-border-color: rgba(255, 255, 255, 0.7);
+}
+
+.minicard:hover {
+  --bs-card-border-color: var(--accent);
+}
+
+.minicard-temp {
+  font-size: 2.6rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.minicard-city {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+/* Icone meteo  */
+.weather-icon {
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.moon-icon {
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.add-card {
+  background: transparent;
+  border: 1px dashed var(--line-strong);
+}
+
+.fav-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  z-index: 2;
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.fav-btn:hover {
+  color: var(--star);
+}
+
+.fav-inline {
+  background: none;
+  border: 0;
+  color: var(--muted);
+  font-size: 1.2rem;
+  padding: 0;
+}
+
+.fav-inline:hover {
+  color: var(--star);
+}
+
+/* Stargazing Score */
+.score-now {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  line-height: 0.9;
+  color: var(--accent);
+}
+
+.badge-score {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 500;
+  border-radius: 0;
+}
+
+.sidebar-temp {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  line-height: 0.9;
+}
+
+.sun-block {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.sun-block strong {
+  float: right;
+  font-weight: 500;
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+}
+
+.day-name {
+  width: 3.8rem;
+  text-transform: capitalize;
+}
+
+/* Grafico Recharts */
+.recharts-wrapper text {
+  font-family: var(--font-mono);
+}
+
+/* profilo */
+.avatar {
+  background: var(--surface-2);
+  object-fit: cover;
+}
+
+.profile-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-row:last-of-type {
+  border-bottom: 0;
+}
+
+.edit-btn {
+  background: none;
+  border: 0;
+  color: var(--muted);
+}
+
+.edit-btn:hover {
+  color: var(--accent);
+}
+
+/* mascotte */
+.mascotte {
+  display: block;
+  height: auto;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascotte-float {
+    animation: mascotte-float 5s ease-in-out infinite;
+  }
+}
+
+@keyframes mascotte-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+
+.login-title {
+  font-size: 3.5rem;
+}
+
+.minicard-top {
+  min-height: 1.4rem;
+}
+
+.login-card {
+  max-width: 420px;
+}
+
+.chart-box {
+  height: 260px;
+}
+
+.chart-fill-top {
+  stop-color: var(--accent);
+  stop-opacity: 0.45;
+}
+
+.chart-fill-bottom {
+  stop-color: var(--accent);
+  stop-opacity: 0;
+}
+
+.empty-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+
+
+.mappa-page {
+  padding: 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mappa-header {
+  margin-bottom: 1rem;
+}
+
+.mappa-wrapper {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.leaflet-map {
+  height: 75vh;
+  min-height: 450px;
+  width: 100%;
+  z-index: 1;
+}
