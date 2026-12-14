@@ -17,8 +17,6 @@ const Home = () => {
             {favorites.length ? 'Tocca una città per vedere se stanotte il cielo è buono.' : 'Non hai ancora salvato nessuna città: cercane una per iniziare.'}
           </p>
         </div>
-        {/* stato vuoto */}
-        {!favorites.length && <Mascotte size={110} className="mascotte-float" title="Mascotte luna" />}
       </div>
 
       <Row className="row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
