@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="76 66 610 600">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-width: 13px;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4 {
+        fill: none;
+        stroke-linecap: round;
+      }
+
+      .cls-1, .cls-5 {
+        stroke: #252326;
+      }
+
+      .cls-1, .cls-5, .cls-4 {
+        stroke-linejoin: round;
+      }
+
+      .cls-6 {
+        fill: #fff;
+      }
+
+      .cls-2, .cls-3 {
+        stroke: #d7d7da;
+      }
+
+      .cls-2, .cls-5 {
+        stroke-width: 15px;
+      }
+
+      .cls-7 {
+        stroke-miterlimit: 4;
+        stroke-width: 8px;
+      }
+
+      .cls-7, .cls-4, .cls-8, .cls-9 {
+        stroke: #77777b;
+      }
+
+      .cls-7, .cls-8, .cls-9 {
+        fill: #e2e2e4;
+      }
+
+      .cls-3 {
+        stroke-width: 14px;
+      }
+
+      .cls-5 {
+        fill: #fffdf8;
+      }
+
+      .cls-10 {
+        fill: #252326;
+      }
+
+      .cls-11 {
+        fill: #d9d9dc;
+      }
+
+      .cls-4 {
+        stroke-width: 8px;
+      }
+
+      .cls-8 {
+        stroke-width: 8px;
+      }
+
+      .cls-8, .cls-9 {
+        stroke-miterlimit: 4;
+      }
+
+      .cls-9 {
+        stroke-width: 7px;
+      }
+    </style>
+  </defs>
+  <!-- Generator: Adobe Illustrator 28.6.0, SVG Export Plug-In . SVG Version: 1.2.0 Build 709)  -->
+  <g>
+    <g id="Livello_1">
+      <g>
+        <ellipse class="cls-5" cx="381.5" cy="365.5" rx="287.5" ry="281.8"/>
+        <path class="cls-2" d="M172.7,206.6c46.8-61.1,109.2-90.6,176.1-90.6"/>
+        <path class="cls-3" d="M178.7,522.2c46.2,59,120.2,95.7,205.5,102.6"/>
+        <ellipse class="cls-11" cx="260.8" cy="175" rx="28.7" ry="17" transform="translate(-45.6 106) rotate(-21.2)"/>
+        <path class="cls-7" d="M467.6,153.9c14.7-15.5,44.7-11.5,67,8.8,22.3,20.4,28.5,49.4,13.7,64.9-14.7,15.5-44.7,11.5-67-8.8-22.3-20.4-28.5-49.4-13.7-64.9Z"/>
+        <ellipse class="cls-11" cx="567.8" cy="318.2" rx="13.8" ry="21.4"/>
+        <ellipse class="cls-9" cx="251.5" cy="524.4" rx="19.2" ry="32.1" transform="translate(-329.9 510.6) rotate(-63)"/>
+        <ellipse class="cls-8" cx="472.4" cy="553.7" rx="50.4" ry="28.3" transform="translate(-200.3 275.8) rotate(-27.1)"/>
+        <ellipse class="cls-11" cx="567.8" cy="471.1" rx="10.3" ry="10.1"/>
+        <ellipse class="cls-10" cx="251.5" cy="347.9" rx="29.9" ry="34.9"/>
+        <ellipse class="cls-10" cx="496.5" cy="354.2" rx="29.9" ry="34.9"/>
+        <ellipse class="cls-6" cx="260.8" cy="336.7" rx="8.1" ry="7.9"/>
+        <ellipse class="cls-6" cx="505.7" cy="343" rx="8" ry="7.9"/>
+        <path class="cls-1" d="M343.8,376.1c0,48.5,59.8,48.5,59.8,0"/>
+        <path class="cls-4" d="M226.2,417.4l-25.3,14.7M244.6,429.7l-19.5,14.7M523,429.7l20.7,14.7M542.5,417.4l24.1,13.5"/>
+      </g>
+    </g>
+  </g>
+</svg>
